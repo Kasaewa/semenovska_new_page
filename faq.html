@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Julia Semenovska Biżuteria</title>
+<meta name="description" content="Najczęstsze pytania o biżuterię Julia Semenovska — zamawianie, kamienie, pielęgnacja, wysyłka i zwroty.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<header class="page-header" data-reveal>
+  <span class="eyebrow">Pytania i odpowiedzi</span>
+  <h1>FAQ</h1>
+  <p>Najczęstsze pytania — a jeśli czegoś brakuje, po prostu napisz</p>
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-gem"></div><div class="ornament-line"></div></div>
+</header>
+
+<main>
+  <div class="legal-content">
+    <div id="faqList">
+
+      <div class="faq-item">
+        <button class="faq-q">Jak złożyć zamówienie? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Najprościej przez wiadomość prywatną (DM) na Instagramie lub e-mail — podaj nazwę pracy z galerii albo wybrany kamień. Cały proces opisałam krok po kroku na stronie <a href="jak-zamowic.html">Jak zamówić</a>.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Czy każda biżuteria jest unikatowa? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Tak. Każda praca powstaje ręcznie, a naturalne kamienie różnią się między sobą kolorem i wzorem. Oznacza to, że Twój egzemplarz będzie jedyny w swoim rodzaju — nawet jeśli wykonam podobny projekt, nie będzie identyczny.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Mogę zamówić pracę z konkretnego kamienia? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Oczywiście. Zajrzyj do zakładki <a href="kamienie.html">Kamienie dostępne</a>, wybierz ten, który Cię przyciąga, i napisz, jaką formę sobie wyobrażasz (wisiorek, bransoletka, kolczyki). Dopasuję wykonanie do Twoich oczekiwań.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Jak płacę za zamówienie? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Przelewem na numer konta, który podaję po potwierdzeniu zamówienia, lub przez platformę Ruda Klara, jeśli zamówienie złożysz tą drogą. Szczegóły w <a href="regulamin.html">Regulaminie</a>.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Jak długo czeka się na przesyłkę? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Gotowe prace z galerii wysyłam w ciągu 2–5 dni roboczych od zaksięgowania płatności. Prace na zamówienie wykonuję zwykle w 1–2 tygodnie. Wszystko opisałam na stronie <a href="wysylka.html">Wysyłka</a>.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Jak dbać o biżuterię z naturalnych kamieni? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Unikaj kontaktu z wodą, kosmetykami i perfumami. Zdejmuj biżuterię przed kąpielą i snem, przechowuj w suchym miejscu, najlepiej osobno, żeby kamienie się nie obijały. Delikatnie przetrzyj miękką ściereczką.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Czy mogę zwrócić lub wymienić biżuterię? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Tak, na zasadach opisanych w <a href="regulamin.html">Regulaminie</a> — m.in. w razie uszkodzenia lub niezgodności z zamówieniem. Zgłoś sprawę w ciągu 14 dni od otrzymania przesyłki.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Czy wystawiasz rachunek? <span class="faq-arrow">▾</span></button>
+        <div class="faq-a"><p>Napisz przy składaniu zamówienia, jeśli potrzebujesz potwierdzenia zakupu — ustalimy szczegóły indywidualnie.</p></div>
+      </div>
+
+    </div>
+
+    <div class="about-cta" data-reveal>
+      <h3>Nie znalazłaś odpowiedzi?</h3>
+      <p>Napisz do mnie — chętnie pomogę.</p>
+      <div class="about-cta-links">
+        <a id="faq-ig" href="#" target="_blank" rel="noopener" class="btn-gold">Napisz na Instagramie</a>
+        <a href="jak-zamowic.html" class="btn-outline">Jak zamówić →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="config.js"></script>
+<script src="nav.js"></script>
+<script>
+document.getElementById('faq-ig').href = SITE.instagramDM;
+document.getElementById('faqList').addEventListener('click', e => {
+  const q = e.target.closest('.faq-q');
+  if (!q) return;
+  q.closest('.faq-item').classList.toggle('open');
+});
+</script>
+</body>
+</html>

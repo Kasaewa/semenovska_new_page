@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zainspiruj się — Julia Semenovska Biżuteria</title>
+<meta name="description" content="Galeria wcześniejszych prac Julia Semenovska — biżuteria już sprzedana. Filtruj po rodzaju i sprawdź, co mogę wykonać ponownie.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<header class="page-header" data-reveal>
+  <span class="eyebrow">Galeria inspiracji</span>
+  <h1>Zainspiruj <em>się</em></h1>
+  <p>Prace, które już znalazły swoich właścicieli — dla pomysłu i inspiracji</p>
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-gem"></div><div class="ornament-line"></div></div>
+</header>
+
+<main>
+  <div class="panel-intro" data-reveal>
+    <p>To biżuteria, którą wykonałam wcześniej — wszystkie egzemplarze są już <strong>sprzedane</strong>. Pokazuję je, żebyś zobaczyła mój styl. Przy każdej pracy oznaczyłam, czy <em>mogę wykonać coś podobnego ponownie</em>.</p>
+  </div>
+
+  <div class="filters-wrap">
+    <div class="filter-row-label">Rodzaj biżuterii</div>
+    <div class="stone-filters" id="catFilters"></div>
+
+    <div class="filter-row-label">Możliwość wykonania</div>
+    <div class="stone-filters" id="remakeFilters">
+      <button class="sf-btn active" data-remake="all">Wszystkie</button>
+      <button class="sf-btn" data-remake="yes">Mogę wykonać podobne</button>
+      <button class="sf-btn" data-remake="no">Niepowtarzalne</button>
+    </div>
+
+    <div class="filters-reset-row"><button class="filters-reset" id="resetFilters">Wyczyść filtry</button></div>
+  </div>
+
+  <div class="gallery" id="inspGrid"></div>
+
+  <!-- CTA -->
+  <div class="cta-bar" data-reveal>
+    <p>Spodobała Ci się któraś z prac? Napisz — wykonam coś podobnego specjalnie dla Ciebie.</p>
+    <div class="cta-btns">
+      <a id="insp-ig" href="#" target="_blank" rel="noopener" class="btn-gold">✦ Napisz na Instagramie</a>
+      <a href="kamienie.html" class="btn-outline">Wybierz kamień →</a>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="config.js"></script>
+<script src="inspirations.js"></script>
+<script src="nav.js"></script>
+<script>
+const CAT_ONE = Object.fromEntries(CATS.map(c => [c.key, c.one]));
+document.getElementById('insp-ig').href = SITE.instagramDM;
+
+// przyciski filtra rodzaju z CATS
+document.getElementById('catFilters').innerHTML =
+  `<button class="sf-btn active" data-cat="all">Wszystkie</button>` +
+  CATS.map(c => `<button class="sf-btn" data-cat="${c.key}">${c.label}</button>`).join('');
+
+const state = { cat: 'all', remake: 'all' };
+
+function render() {
+  const grid = document.getElementById('inspGrid');
+  const items = INSPIRATIONS.filter(p => {
+    const catMatch = state.cat === 'all' || p.cat === state.cat;
+    const remakeMatch = state.remake === 'all'
+      || (state.remake === 'yes' && p.canRemake)
+      || (state.remake === 'no' && !p.canRemake);
+    return catMatch && remakeMatch;
+  });
+
+  if (!items.length) {
+    grid.innerHTML = '<div class="gallery-empty">Brak prac dla tej kombinacji filtrów — spróbuj inną.</div>';
+    return;
+  }
+
+  grid.innerHTML = items.map(p => {
+    const imgHTML = window.buildCardImages(p.images, p.emoji, p.name);
+
+    const remake = p.canRemake
+      ? `<a href="${SITE.instagramDM}" target="_blank" rel="noopener" class="btn-ig-sm">Chcę coś podobnego</a>`
+      : '<p class="sold-note">Niepowtarzalny egzemplarz</p>';
+
+    return `<article class="card" data-reveal>
+      <div class="card-img" data-product-id="${p.id}"><span class="card-badge sold">Sprzedane</span>${imgHTML}</div>
+      <div class="card-body">
+        <div class="card-cat">${CAT_ONE[p.cat] || p.cat}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-stone">${p.stone}</div>
+        <button class="desc-toggle" aria-expanded="false">Opis <span class="desc-arrow">▾</span></button>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-actions">${remake}</div>
+      </div>
+    </article>`;
+  }).join('');
+
+  grid.querySelectorAll('.card-img').forEach(el => {
+    const p = items.find(x => x.id === el.dataset.productId);
+    if (p) window.attachCardImageEvents(el, p.images, p.name, p.emoji);
+  });
+
+  grid.querySelectorAll('.desc-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  if (window.observeReveals) window.observeReveals(grid);
+}
+
+document.getElementById('catFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.sf-btn');
+  if (!btn) return;
+  document.querySelectorAll('#catFilters .sf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.cat = btn.dataset.cat;
+  render();
+});
+
+document.getElementById('remakeFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.sf-btn');
+  if (!btn) return;
+  document.querySelectorAll('#remakeFilters .sf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.remake = btn.dataset.remake;
+  render();
+});
+
+document.getElementById('resetFilters').addEventListener('click', () => {
+  state.cat = 'all'; state.remake = 'all';
+  document.querySelectorAll('#catFilters .sf-btn, #remakeFilters .sf-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('#catFilters .sf-btn').classList.add('active');
+  document.querySelector('#remakeFilters .sf-btn').classList.add('active');
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

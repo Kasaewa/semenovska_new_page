@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamienie — Semenovska</title>
+<meta name="description" content="Opisy naturalnych kamieni szlachetnych używanych w biżuterii Semenovska — właściwości, energie, znaczenie.">
+<link rel="stylesheet" href="style.css">
+<style>
+.stones-hero {
+  background: linear-gradient(135deg, var(--sage) 0%, var(--cream-mid) 60%, var(--rose) 100%);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+}
+.stones-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.stones-hero h1 em { font-style: italic; color: var(--sage-deep); }
+
+.coming-soon {
+  background: var(--cream-mid);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 4rem 2rem;
+  text-align: center;
+  margin: 4rem 0;
+}
+.coming-soon-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+.coming-soon h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+}
+.coming-soon p {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  max-width: 42ch;
+  margin: 0 auto 1.5rem;
+}
+
+.stones-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.stone-preview {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stone-preview:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(196,151,58,0.1);
+}
+.stone-preview-icon { font-size: 1.75rem; display: block; margin-bottom: 0.75rem; }
+.stone-preview-name {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 0.25rem;
+}
+.stone-preview-tag {
+  font-size: 0.68rem;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stone-preview-badge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--cream-dark);
+  color: var(--text-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+}
+</style>
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<header class="stones-hero">
+  <div class="container-narrow">
+    <span class="eyebrow" style="display:inline-block;font-size:.65rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Przewodnik</span>
+    <h1 class="fade-up">Poznaj <em>swój kamień</em></h1>
+    <p class="fade-up fade-up-delay-1" style="font-size:.95rem;color:var(--text-mid);max-width:44ch;margin:0 auto;">Szczegółowe opisy kamieni szlachetnych używanych w biżuterii Semenovska — już wkrótce</p>
+  </div>
+</header>
+
+<main>
+  <div class="container-narrow">
+
+    <div class="coming-soon">
+      <span class="coming-soon-icon">🪨</span>
+      <h2>Strona w przygotowaniu</h2>
+      <p>
+        Pracuję nad szczegółowym przewodnikiem po kamieniach — z opisami właściwości, 
+        energii, historii i wskazówkami, jak wybrać kamień dla siebie. 
+        Obserwuj Instagram, żeby wiedzieć kiedy będzie gotowy.
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://www.instagram.com/semenovska_pl/" target="_blank" rel="noopener" class="btn btn-gold">
+          Obserwuj @semenovska_pl
+        </a>
+        <a href="index.html" class="btn btn-outline">Wróć do galerii</a>
+      </div>
+    </div>
+
+    <!-- Preview of stones that will be described -->
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <span class="section-title" style="font-size:1.2rem;">Kamienie, które opiszę</span>
+    </div>
+    <div class="stones-preview-grid">
+      <div class="stone-preview">
+        <span class="stone-preview-icon">💜</span>
+        <div class="stone-preview-name">Ametyst</div>
+        <div class="stone-preview-tag">Spokój · Intuicja</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+      <div class="stone-preview">
+        <span class="stone-preview-icon">🔵</span>
+        <div class="stone-preview-name">Labradoryt</div>
+        <div class="stone-preview-tag">Magia · Przemiana</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+      <div class="stone-preview">
+        <span class="stone-preview-icon">🌸</span>
+        <div class="stone-preview-name">Różowy Kwarc</div>
+        <div class="stone-preview-tag">Miłość · Serce</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+      <div class="stone-preview">
+        <span class="stone-preview-icon">🖤</span>
+        <div class="stone-preview-name">Obsydian</div>
+        <div class="stone-preview-tag">Ochrona · Prawda</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+      <div class="stone-preview">
+        <span class="stone-preview-icon">🔮</span>
+        <div class="stone-preview-name">Kryształ Górski</div>
+        <div class="stone-preview-tag">Czystość · Energia</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+      <div class="stone-preview">
+        <span class="stone-preview-icon">💚</span>
+        <div class="stone-preview-name">Malachit</div>
+        <div class="stone-preview-tag">Zmiana · Serce</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+      <div class="stone-preview">
+        <span class="stone-preview-icon">🔷</span>
+        <div class="stone-preview-name">Lapis Lazuli</div>
+        <div class="stone-preview-tag">Mądrość · Prawda</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+      <div class="stone-preview">
+        <span class="stone-preview-icon">🟡</span>
+        <div class="stone-preview-name">Tygrysie Oko</div>
+        <div class="stone-preview-tag">Siła · Pewność</div>
+        <span class="stone-preview-badge">Wkrótce</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="nav.js"></script>
+</body>
+</html>

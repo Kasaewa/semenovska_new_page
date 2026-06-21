@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamienie — Julia Semenovska Biżuteria</title>
+<meta name="description" content="Naturalne kamienie szlachetne — opisy właściwości oraz kamienie dostępne, z których wykonam Twoje cudeńko. Filtruj po kolorze i właściwościach.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<header class="page-header" data-reveal>
+  <span class="eyebrow">Naturalne kamienie</span>
+  <h1>Każdy kamień<br>coś <em>w sobie nosi</em></h1>
+  <p>Poznaj kamienie albo wybierz ten, z którego wykonam Twoje cudeńko</p>
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-gem"></div><div class="ornament-line"></div></div>
+</header>
+
+<!-- ZAKŁADKI -->
+<div class="tabs-bar">
+  <button class="tab-btn active" data-tab="opisy">Opisy kamieni<span class="tab-sub">Poznaj znaczenie</span></button>
+  <button class="tab-btn" data-tab="dostepne">Kamienie dostępne<span class="tab-sub">Zamów cudeńko</span></button>
+</div>
+
+<main>
+
+  <!-- ═══ PANEL: OPISY KAMIENI (leksykon) ═══ -->
+  <section class="tab-panel active" id="panel-opisy">
+    <div class="panel-intro" data-reveal>
+      <p>Nie twierdzę, że kamień rozwiąże Twoje problemy. Ale wierzę, że <em>odpowiedni kamień w odpowiednim momencie</em> potrafi być dobrym towarzyszem — przypomnieniem intencji, którą w sobie nosisz.</p>
+    </div>
+
+    <div class="filters-wrap">
+      <div class="filter-row-label">Właściwości</div>
+      <div class="stone-filters" data-filter="prop" data-scope="lex">
+        <button class="sf-btn active" data-prop="all">Wszystkie</button>
+        <button class="sf-btn" data-prop="ochrona">Ochrona</button>
+        <button class="sf-btn" data-prop="milosc">Miłość</button>
+        <button class="sf-btn" data-prop="spokoj">Spokój</button>
+        <button class="sf-btn" data-prop="moc">Moc &amp; Ziemia</button>
+        <button class="sf-btn" data-prop="prawda">Prawda &amp; Mądrość</button>
+      </div>
+      <div class="filter-row-label">Kolor</div>
+      <div class="stone-filters" data-filter="color" data-scope="lex"></div>
+      <div class="filters-reset-row"><button class="filters-reset" data-reset="lex">Wyczyść filtry</button></div>
+    </div>
+
+    <div class="stones-grid" id="lexGrid"></div>
+
+    <div class="stones-note" data-reveal>
+      <p><em>O kamieniach mówi się wiele.</em> Informacje na tej stronie są inspirowane tradycją i symboliką, nie medycyną. Kamienie nie zastępują leczenia — są towarzyszami, nie lekarzami.</p>
+    </div>
+  </section>
+
+  <!-- ═══ PANEL: KAMIENIE DOSTĘPNE ═══ -->
+  <section class="tab-panel" id="panel-dostepne">
+    <div class="panel-intro" data-reveal>
+      <p>To kamienie, które mam aktualnie w pracowni. <strong>Wybierz ten, który Cię przyciąga</strong> — napisz, a wykonam z niego wisiorek, bransoletkę albo kolczyki dopasowane do Twoich oczekiwań.</p>
+    </div>
+
+    <div class="filters-wrap">
+      <div class="filter-row-label">Właściwości</div>
+      <div class="stone-filters" data-filter="prop" data-scope="av">
+        <button class="sf-btn active" data-prop="all">Wszystkie</button>
+        <button class="sf-btn" data-prop="ochrona">Ochrona</button>
+        <button class="sf-btn" data-prop="milosc">Miłość</button>
+        <button class="sf-btn" data-prop="spokoj">Spokój</button>
+        <button class="sf-btn" data-prop="moc">Moc &amp; Ziemia</button>
+        <button class="sf-btn" data-prop="prawda">Prawda &amp; Mądrość</button>
+      </div>
+      <div class="filter-row-label">Kolor</div>
+      <div class="stone-filters" data-filter="color" data-scope="av"></div>
+      <div class="filters-reset-row"><button class="filters-reset" data-reset="av">Wyczyść filtry</button></div>
+    </div>
+
+    <div class="avail-grid" id="availGrid"></div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-bar" data-reveal>
+    <p>Nie wiesz, który kamień wybrać? Napisz — pomogę Ci dobrać.</p>
+    <div class="cta-btns">
+      <a id="stones-ig" href="#" target="_blank" rel="noopener" class="btn-gold">✦ Napisz na Instagramie</a>
+    </div>
+  </div>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="config.js"></script>
+<script src="stones.js"></script>
+<script src="nav.js"></script>
+<script>
+document.getElementById('stones-ig').href = SITE.instagramUrl;
+
+const COLORS = [
+  { key: 'all',           label: 'Wszystkie', swatch: null },
+  { key: 'fioletowy',     label: 'Fioletowy', swatch: '#9b6fd1' },
+  { key: 'niebieski',     label: 'Niebieski', swatch: '#3a6ea8' },
+  { key: 'rozowy',        label: 'Różowy',    swatch: '#e8a9c4' },
+  { key: 'zielony',       label: 'Zielony',   swatch: '#4a8a5c' },
+  { key: 'czarny',        label: 'Czarny',    swatch: '#2a2a2a' },
+  { key: 'zlocisty',      label: 'Złocisty',  swatch: '#c99a3b' },
+  { key: 'przezroczysty', label: 'Przezroczysty', swatch: '#e8e8e8' },
+];
+
+// zbuduj przyciski filtra koloru dla obu zakładek
+document.querySelectorAll('[data-filter="color"]').forEach(row => {
+  row.innerHTML = COLORS.map((c, i) =>
+    `<button class="sf-btn${i === 0 ? ' active' : ''}" data-color="${c.key}">${
+      c.swatch ? `<span class="sf-swatch" style="background:${c.swatch}${c.key === 'przezroczysty' ? ';border-color:#bbb' : ''}"></span>` : ''
+    }${c.label}</button>`
+  ).join('');
+});
+
+// stan filtrów osobno dla leksykonu (lex) i dostępnych (av)
+const state = {
+  lex: { prop: 'all', color: 'all' },
+  av:  { prop: 'all', color: 'all' },
+};
+
+const PROP_LABELS = { ochrona: 'Ochrona', milosc: 'Miłość', spokoj: 'Spokój', moc: 'Moc', prawda: 'Prawda' };
+
+function matches(item, s) {
+  const propMatch = s.prop === 'all' || (item.group || []).includes(s.prop);
+  const colorMatch = s.color === 'all' || item.color === s.color;
+  return propMatch && colorMatch;
+}
+
+const collator = new Intl.Collator('pl');
+
+function renderLex() {
+  const grid = document.getElementById('lexGrid');
+  const items = STONES.filter(s => matches(s, state.lex)).sort((a, b) => collator.compare(a.name, b.name));
+  if (!items.length) {
+    grid.innerHTML = '<div class="gallery-empty">Brak kamieni dla tej kombinacji filtrów — spróbuj inną.</div>';
+    return;
+  }
+  grid.innerHTML = items.map(s => `
+    <div class="stone-card" data-reveal>
+      <div class="stone-gem">${s.emoji}</div>
+      <div class="stone-body">
+        <div class="stone-name">${s.name}</div>
+        <div class="stone-latin">${s.latin}</div>
+        <div class="stone-tags">${s.tags.map(t => `<span class="stone-tag">${t}</span>`).join('')}</div>
+        <p class="stone-desc">${s.desc}</p>
+      </div>
+      <div class="stone-card-footer">
+        <span class="stone-chakra">Czakra: <span>${s.chakra}</span></span>
+        <span class="stone-link" data-goto-avail>Zobacz dostępne →</span>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('[data-goto-avail]').forEach(el =>
+    el.addEventListener('click', () => switchTab('dostepne')));
+  if (window.observeReveals) window.observeReveals(grid);
+}
+
+function renderAvail() {
+  const grid = document.getElementById('availGrid');
+  const items = AVAILABLE_STONES.filter(s => matches(s, state.av));
+  if (!items.length) {
+    grid.innerHTML = '<div class="gallery-empty">Brak kamieni dla tej kombinacji filtrów — spróbuj inną.</div>';
+    return;
+  }
+  grid.innerHTML = items.map(s => {
+    const imgHTML = s.image
+      ? `<img src="${s.image}" alt="${s.name}" loading="lazy">`
+      : `<div class="avail-placeholder"><span class="gem">${s.emoji}</span></div>`;
+    const badge = s.available ? '' : '<span class="avail-badge unavailable">Niedostępny</span>';
+    const tags = (s.group || []).map(g => `<span class="avail-tag">${PROP_LABELS[g] || g}</span>`).join('');
+    const cta = s.available
+      ? `<a href="${SITE.instagramDM}" target="_blank" rel="noopener" class="avail-cta">Chcę cudeńko z tego</a>`
+      : '<p class="avail-unavailable-note">Obecnie niedostępny</p>';
+    return `<div class="avail-card" data-reveal>
+      <div class="avail-img">${badge}${imgHTML}</div>
+      <div class="avail-body">
+        <div class="avail-name">${s.name}</div>
+        <div class="avail-tags">${tags}</div>
+        <p class="avail-desc">${s.desc}</p>
+        ${cta}
+      </div>
+    </div>`;
+  }).join('');
+  if (window.observeReveals) window.observeReveals(grid);
+}
+
+// obsługa klików filtrów
+document.querySelectorAll('.stone-filters').forEach(row => {
+  row.addEventListener('click', e => {
+    const btn = e.target.closest('.sf-btn');
+    if (!btn) return;
+    const scope = row.dataset.scope;
+    const type = row.dataset.filter; // prop | color
+    row.querySelectorAll('.sf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state[scope][type] = type === 'prop' ? btn.dataset.prop : btn.dataset.color;
+    scope === 'lex' ? renderLex() : renderAvail();
+  });
+});
+
+// reset
+document.querySelectorAll('.filters-reset').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const scope = btn.dataset.reset;
+    state[scope] = { prop: 'all', color: 'all' };
+    document.querySelectorAll(`.stone-filters[data-scope="${scope}"]`).forEach(row => {
+      row.querySelectorAll('.sf-btn').forEach(b => b.classList.remove('active'));
+      row.querySelector('.sf-btn').classList.add('active');
+    });
+    scope === 'lex' ? renderLex() : renderAvail();
+  });
+});
+
+// zakładki
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+document.querySelectorAll('.tab-btn').forEach(btn =>
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+renderLex();
+renderAvail();
+</script>
+</body>
+</html>

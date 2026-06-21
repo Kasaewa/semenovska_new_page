@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julia Semenovska — Biżuteria z naturalnych kamieni</title>
+<meta name="description" content="Ręcznie robiona biżuteria z naturalnych kamieni i koralików. Wisiorki, bransoletki, kolczyki, pierścionki — każdy egzemplarz jedyny w swoim rodzaju.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner" data-reveal>
+    <span class="eyebrow">Ręcznie robiona biżuteria</span>
+    <h1>Każdy kamień<br>nosi <em>inną historię</em></h1>
+    <p>Naturalne kamienie i koraliki — każdy egzemplarz jedyny w swoim rodzaju</p>
+    <div class="hero-cta">
+      <a id="hero-ig" href="#" target="_blank" rel="noopener" class="btn-gold">✦ Instagram</a>
+      <a href="kamienie.html" class="btn-outline">Poznaj kamienie →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="section-head" data-reveal>
+    <span class="eyebrow">Dostępne teraz</span>
+    <h2>Galeria <em>biżuterii</em></h2>
+    <p>Każdy egzemplarz dostępny w jednym, niepowtarzalnym wydaniu</p>
+  </div>
+
+  <!-- FILTRY KATEGORII -->
+  <div class="filters-wrap">
+    <div class="filter-row-label">Rodzaj biżuterii</div>
+    <div class="stone-filters" id="filters"></div>
+  </div>
+
+  <!-- GALERIA -->
+  <div class="gallery" id="gallery"></div>
+
+  <!-- JAK ZAMÓWIĆ -->
+  <section class="how-section" data-reveal>
+    <div class="section-head" style="margin-top:0;">
+      <span class="eyebrow">Proste jak kamień</span>
+      <h2>Jak <em>zamówić?</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Znajdź i napisz</h3>
+        <p>Coś Cię zatrzymało? Napisz DM na <strong>Instagramie</strong> lub przez <strong>Rudą Klarę</strong> — podaj nazwę pracy.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Potwierdzamy</h3>
+        <p>Ustalamy szczegóły, podaję numer konta. <strong>Zamówienie zarezerwowane na 48&nbsp;h</strong> od potwierdzenia.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Wysyłka InPostem</h3>
+        <p>Po płatności pakuję z miłością i wysyłam <strong>Paczką InPost</strong> — numer paczki dostajesz od razu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-bar" data-reveal>
+    <p>Masz pytanie albo chcesz coś konkretnego? Napisz — chętnie pomogę dobrać kamień.</p>
+    <div class="cta-btns">
+      <a id="cta-ig" href="#" target="_blank" rel="noopener" class="btn-gold">✦ Napisz na Instagramie</a>
+      <a href="kamienie.html" class="btn-outline">Poznaj kamienie →</a>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="nav.js"></script>
+<script>
+const CAT_ONE = Object.fromEntries(CATS.map(c => [c.key, c.one]));
+
+// zbuduj przyciski filtra z CATS (config.js)
+document.getElementById('filters').innerHTML =
+  `<button class="sf-btn active" data-cat="all">Wszystkie</button>` +
+  CATS.map(c => `<button class="sf-btn" data-cat="${c.key}">${c.label}</button>`).join('');
+
+// linki Instagram w hero / CTA
+document.getElementById('hero-ig').href = SITE.instagramUrl;
+document.getElementById('hero-ig').textContent = `✦ Instagram @${SITE.instagramHandle}`;
+document.getElementById('cta-ig').href = SITE.instagramUrl;
+
+function renderGallery(filter) {
+  const gallery = document.getElementById('gallery');
+  const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+
+  if (!items.length) {
+    gallery.innerHTML = '<div class="gallery-empty">Brak produktów w tej kategorii — zajrzyj wkrótce ✦</div>';
+    return;
+  }
+
+  gallery.innerHTML = items.map(p => {
+    const imgHTML = window.buildCardImages(p.images, p.emoji, p.name);
+
+    const badge = (p.isNew && p.available)
+      ? '<span class="card-badge">Nowe</span>'
+      : (!p.available ? '<span class="card-badge sold">Sprzedany</span>' : '');
+
+    const rkLink = p.rudaKlara || SITE.rudaKlaraShop;
+    const actions = p.available
+      ? `<a href="${SITE.instagramDM}" target="_blank" rel="noopener" class="btn-ig-sm">Zamów przez Instagram</a>
+         ${rkLink ? `<a href="${rkLink}" target="_blank" rel="noopener" class="btn-rk-sm">Ruda Klara →</a>` : ''}`
+      : '<p class="sold-note">Obserwuj Instagram — wkrótce nowości</p>';
+
+    return `<article class="card" data-reveal>
+      <div class="card-img" data-product-id="${p.id}">${badge}${imgHTML}</div>
+      <div class="card-body">
+        <div class="card-cat">${CAT_ONE[p.cat] || p.cat}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-stone">${p.stone}</div>
+        <button class="desc-toggle" aria-expanded="false">Opis kamienia <span class="desc-arrow">▾</span></button>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-actions">${actions}</div>
+      </div>
+    </article>`;
+  }).join('');
+
+  gallery.querySelectorAll('.desc-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // podpięcie hover-cycling + lightbox dla każdej karty
+  gallery.querySelectorAll('.card-img').forEach(el => {
+    const p = items.find(x => x.id === el.dataset.productId);
+    if (p) window.attachCardImageEvents(el, p.images, p.name, p.emoji);
+  });
+
+  if (window.observeReveals) window.observeReveals(gallery);
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.sf-btn');
+  if (!btn) return;
+  document.querySelectorAll('#filters .sf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(btn.dataset.cat);
+});
+
+renderGallery('all');
+</script>
+</body>
+</html>
